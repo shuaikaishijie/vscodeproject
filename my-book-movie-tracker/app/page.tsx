@@ -108,7 +108,7 @@ export default function Home() {
       rating: rating ?? null,
       note: note || null,
       genre: genre || null,
-      custom_date: customDate ? new Date(customDate).toISOString() : null,
+     custom_date: customDate || null,
     })
     if (error) console.error(error)
     else {
@@ -319,12 +319,12 @@ export default function Home() {
                   className="border px-2 py-1 rounded"
                 />
                 <StarRating value={rating} onChange={setRating} />
-                <input
-                  type="datetime-local"
-                  value={customDate}
-                  onChange={(e) => setCustomDate(e.target.value)}
-                  className="border px-2 py-1 rounded"
-                />
+               <input
+  type="date"
+  value={customDate}
+  onChange={(e) => setCustomDate(e.target.value)}
+  className="border px-2 py-1 rounded"
+/>
                 <button onClick={addItem} className="bg-blue-500 text-white px-3 py-1 rounded">
                   添加
                 </button>
@@ -515,16 +515,16 @@ export default function Home() {
           <span className="text-gray-400 w-5">📅</span>
           <span className="text-gray-400 w-16 shrink-0">日期</span>
           <input
-            type="datetime-local"
-            value={editingItem.custom_date ? editingItem.custom_date.slice(0, 16) : ''}
-            onChange={(e) =>
-              setEditingItem({
-                ...editingItem,
-                custom_date: e.target.value ? new Date(e.target.value).toISOString() : null,
-              })
-            }
-            className="flex-1 outline-none bg-transparent text-gray-800 hover:bg-gray-50 focus:bg-gray-50 rounded px-1 -mx-1 transition"
-          />
+  type="date"
+  value={editingItem.custom_date ? editingItem.custom_date.slice(0, 10) : ''}
+  onChange={(e) =>
+    setEditingItem({
+      ...editingItem,
+      custom_date: e.target.value || null,
+    })
+  }
+  className="border w-full px-2 py-1 rounded"
+/>
         </div>
       </div>
 
